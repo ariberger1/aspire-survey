@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aspire Funding Platform | Quick Survey</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root{--navy:#05172D;--navy2:#0C2F5A;--green:#92CF2F;--blue:#B5D1F6;--cyan:#00B0F0;}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#fff;
+       background:radial-gradient(1200px 600px at 50% -10%, #12406f 0%, var(--navy) 60%);background-color:var(--navy);}
+  .wrap{max-width:620px;margin:0 auto;padding:32px 18px 48px}
+  .head{text-align:center}
+  .head img{width:120px;height:120px}
+  h1{font-size:26px;margin:10px 0 6px}
+  .sub{color:var(--blue);font-size:15px;margin:0 0 22px}
+  .card{background:var(--navy2);border:1px solid rgba(146,207,47,.55);border-radius:14px;padding:22px;margin-bottom:16px;
+        box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .q{font-weight:bold;font-size:16px;margin-bottom:14px}
+  .stars{display:flex;gap:8px;justify-content:center}
+  .stars button{background:none;border:none;font-size:38px;line-height:1;cursor:pointer;color:#3a5478;padding:0}
+  .stars button.on{color:#FFC107}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--blue);background:transparent;color:var(--blue);border-radius:22px;padding:9px 16px;
+        font-size:14px;cursor:pointer}
+  .chip.on{background:var(--green);border-color:var(--green);color:var(--navy);font-weight:bold}
+  .nps{display:grid;grid-template-columns:repeat(11,1fr);gap:5px}
+  .nps .chip{padding:9px 0;text-align:center;border-radius:8px}
+  .scale{display:flex;justify-content:space-between;color:var(--blue);font-size:12px;margin-top:6px}
+  textarea{width:100%;min-height:96px;border-radius:10px;border:1px solid var(--blue);background:var(--navy);color:#fff;
+           padding:12px;font-size:14px;font-family:inherit;resize:vertical}
+  .submit{display:block;width:100%;border:none;border-radius:30px;background:var(--green);color:var(--navy);
+          font-size:18px;font-weight:bold;padding:16px;cursor:pointer;margin-top:6px;transition:transform .1s}
+  .submit:hover{transform:translateY(-1px)}
+  .submit:disabled{opacity:.6;cursor:default}
+  .err{color:#FF8A65;text-align:center;font-size:14px;min-height:18px;margin-top:8px}
+  .thanks{display:none;text-align:center;padding:40px 10px}
+  .thanks .check{width:76px;height:76px;border-radius:50%;background:var(--green);color:var(--navy);font-size:44px;
+                 line-height:76px;margin:0 auto 16px;font-weight:bold}
+  .section{color:var(--green);font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;margin:24px 4px 10px}
+  .foot{text-align:center;color:#6D7F99;font-size:11px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <img src="logo.png" alt="Aspire Funding Platform">
+    <h1 id="hello">Thanks for choosing Aspire!</h1>
+    <p class="sub" id="intro">Tell us how we did. It takes about 60 seconds.</p>
+  </div>
+
+  <form id="f">
+    <div class="card">
+      <div class="q">1. Overall, how would you rate your experience with Aspire?</div>
+      <div class="stars" id="q1">
+        <button type="button" data-v="1">&#9733;</button><button type="button" data-v="2">&#9733;</button>
+        <button type="button" data-v="3">&#9733;</button><button type="button" data-v="4">&#9733;</button>
+        <button type="button" data-v="5">&#9733;</button>
+      </div>
+    </div>
+
+    <div class="section">About this deal</div>
+
+    <div class="card">
+      <div class="q">2. How would you rate working with your underwriter on this deal?</div>
+      <div class="stars" id="uw">
+        <button type="button" data-v="1">&#9733;</button><button type="button" data-v="2">&#9733;</button>
+        <button type="button" data-v="3">&#9733;</button><button type="button" data-v="4">&#9733;</button>
+        <button type="button" data-v="5">&#9733;</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q">3. How easy was it to move this deal through our process?</div>
+      <div class="chips" id="ease">
+        <button type="button" class="chip" data-v="Very easy">Very easy</button>
+        <button type="button" class="chip" data-v="Easy">Easy</button>
+        <button type="button" class="chip" data-v="Normal">Normal</button>
+        <button type="button" class="chip" data-v="Somewhat difficult">Somewhat difficult</button>
+        <button type="button" class="chip" data-v="Difficult">Difficult</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q">4. What could we do better on deals like this one?</div>
+      <textarea id="better" maxlength="2000" placeholder="Your suggestions..."></textarea>
+    </div>
+
+    <div class="section">General</div>
+
+    <div class="card">
+      <div class="q">5. How did you feel about the speed of funding?</div>
+      <div class="chips" id="q2">
+        <button type="button" class="chip" data-v="Very fast">Very fast</button>
+        <button type="button" class="chip" data-v="Fast">Fast</button>
+        <button type="button" class="chip" data-v="About right">About right</button>
+        <button type="button" class="chip" data-v="Slow">Slow</button>
+        <button type="button" class="chip" data-v="Too slow">Too slow</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="q">6. How likely are you to recommend Aspire to someone else?</div>
+      <div class="nps chips" id="q3"></div>
+      <div class="scale"><span>Not likely</span><span>Very likely</span></div>
+    </div>
+
+    <div class="card">
+      <div class="q">7. Anything else you'd like us to know? (optional)</div>
+      <textarea id="q4" maxlength="2000" placeholder="Your comments..."></textarea>
+    </div>
+
+    <button class="submit" id="btn" type="submit">Submit Feedback</button>
+    <div class="err" id="err"></div>
+  </form>
+
+  <div class="thanks" id="thanks">
+    <div class="check">&#10003;</div>
+    <h1>Thank you!</h1>
+    <p class="sub">Your feedback has been received. We appreciate your business.</p>
+  </div>
+
+  <div class="foot">Aspire Funding Platform &middot; 50 Tice Blvd, Woodcliff Lake, NJ 07677</div>
+</div>
+
+<script>
+  // Where answers are saved: the Apps Script web app (its doPost writes to the Responses sheet).
+  var SAVE_URL = 'https://script.google.com/macros/s/AKfycbzZ69Uzr8OuwClKf8J0Ls2v-f6fUGfpig7scBtKEb-ADNPADWndniQki1NnSQjhD5QC4w/exec';
+
+  // The email link carries ?deal=...&role=iso|merchant&name=...
+  var params = new URLSearchParams(window.location.search);
+  var role = params.get('role');
+  var ctx = {
+    deal: params.get('deal') || '',
+    role: (role === 'iso' || role === 'merchant') ? role : '',
+    name: params.get('name') || ''
+  };
+  if (ctx.name) document.getElementById('hello').textContent = 'Thanks, ' + ctx.name + '!';
+  document.getElementById('intro').textContent = 'Tell us how we did' +
+    (/^\d+$/.test(ctx.deal) ? ' on deal #' + ctx.deal : (ctx.deal ? ' for ' + ctx.deal : '')) +
+    '. It takes about 60 seconds.';
+
+  var ans = { q1: '', q2: '', q3: '', uw: '', ease: '' };
+
+  var nps = document.getElementById('q3');
+  for (var i = 0; i <= 10; i++) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.v = i; b.textContent = i;
+    nps.appendChild(b);
+  }
+
+  function pick(groupId, key, starMode) {
+    var g = document.getElementById(groupId);
+    g.addEventListener('click', function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      ans[key] = t.dataset.v;
+      Array.prototype.forEach.call(g.querySelectorAll('button'), function (x) {
+        x.classList.toggle('on', starMode ? Number(x.dataset.v) <= Number(t.dataset.v) : x === t);
+      });
+    });
+  }
+  pick('q1', 'q1', true); pick('q2', 'q2'); pick('q3', 'q3'); pick('uw', 'uw', true); pick('ease', 'ease');
+
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = document.getElementById('err');
+    if (!ans.q1 || !ans.uw || !ans.ease || !ans.q2 || ans.q3 === '') { err.textContent = 'Please answer questions 1, 2, 3, 5 and 6.'; return; }
+    err.textContent = '';
+    var btn = document.getElementById('btn'); btn.disabled = true; btn.textContent = 'Sending...';
+    var payload = { deal: ctx.deal, role: ctx.role, name: ctx.name, q1: ans.q1, q2: ans.q2, q3: ans.q3,
+                    q4: document.getElementById('q4').value,
+                    uw: ans.uw, ease: ans.ease, better: document.getElementById('better').value };
+    var done = function () {
+      document.getElementById('f').style.display = 'none';
+      document.getElementById('thanks').style.display = 'block';
+      document.getElementById('hello').style.display = 'none'; document.getElementById('intro').style.display = 'none';
+      window.scrollTo(0, 0);
+    };
+    var fail = function () {
+      btn.disabled = false; btn.textContent = 'Submit Feedback'; err.textContent = 'Something went wrong. Please try again.';
+    };
+    // Sent as plain text so the browser makes a simple request with no Google sign-in involved.
+    fetch(SAVE_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) { if (res && res.ok) done(); else fail(); })
+      .catch(fail);
+  });
+</script>
+</body>
+</html>
